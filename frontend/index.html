@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modus Creative — Sistema Operacional</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fonte premium: Syne para display + DM Sans para corpo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== TELA DE LOGIN ===================== -->
+  <div id="login-screen" class="login-screen">
+
+    <!-- Lado esquerdo — Institucional -->
+    <div class="login-left">
+      <div class="login-left-inner">
+        <div class="login-brand">
+          <div class="brand-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect width="14" height="14" rx="3" fill="#2563eb"/>
+              <rect x="18" width="14" height="14" rx="3" fill="#38bdf8" opacity="0.7"/>
+              <rect y="18" width="14" height="14" rx="3" fill="#38bdf8" opacity="0.5"/>
+              <rect x="18" y="18" width="14" height="14" rx="3" fill="#2563eb" opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="brand-name">Modus Creative</span>
+        </div>
+
+        <div class="login-hero">
+          <h1 class="login-headline">Gestão completa<br/><span class="gradient-text">da sua operação.</span></h1>
+          <p class="login-sub">Faturamento, tráfego, criativos e entregáveis em um único lugar.</p>
+        </div>
+
+        <!-- Mini indicadores -->
+        <div class="login-indicators">
+          <div class="mini-indicator">
+            <div class="mini-indicator-icon blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <div class="mini-indicator-value">R$ 50K</div>
+              <div class="mini-indicator-label">Meta mensal</div>
+            </div>
+          </div>
+          <div class="mini-indicator">
+            <div class="mini-indicator-icon cyan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="mini-indicator-value">Tempo real</div>
+              <div class="mini-indicator-label">Faturamento</div>
+            </div>
+          </div>
+          <div class="mini-indicator">
+            <div class="mini-indicator-icon green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <div class="mini-indicator-value">3 Sócios</div>
+              <div class="mini-indicator-label">Permissões</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini gráfico decorativo -->
+        <div class="login-chart-wrap">
+          <canvas id="login-chart" width="420" height="120"></canvas>
+          <div class="login-chart-label">Faturamento dos últimos 30 dias</div>
+        </div>
+      </div>
+
+      <!-- Decoração de fundo -->
+      <div class="login-left-glow"></div>
+    </div>
+
+    <!-- Lado direito — Formulário -->
+    <div class="login-right">
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>Acesso administrativo</h2>
+          <p>Entre com suas credenciais para acessar o sistema.</p>
+        </div>
+
+        <div class="login-form" id="login-form">
+          <div class="field-group">
+            <label>E-mail</label>
+            <input type="email" id="login-email" placeholder="seu@moduscreative.com" autocomplete="email" />
+          </div>
+          <div class="field-group">
+            <label>Senha</label>
+            <div class="password-wrap">
+              <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" class="toggle-pass" onclick="togglePassword()">
+                <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="login-error" class="login-error hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Credenciais inválidas. Tente novamente.
+          </div>
+          <button class="btn-primary btn-login" onclick="handleLogin()">Entrar no sistema</button>
+        </div>
+
+        <div class="login-card-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Acesso restrito a membros da equipe Modus Creative.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APP PRINCIPAL ===================== -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon small">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <rect width="14" height="14" rx="3" fill="#2563eb"/>
+              <rect x="18" width="14" height="14" rx="3" fill="#38bdf8" opacity="0.7"/>
+              <rect y="18" width="14" height="14" rx="3" fill="#38bdf8" opacity="0.5"/>
+              <rect x="18" y="18" width="14" height="14" rx="3" fill="#2563eb" opacity="0.4"/>
+            </svg>
+          </div>
+          <span>Modus Creative</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Principal</div>
+        <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" data-page="faturamento" onclick="navigate('faturamento')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Faturamento</span>
+        </a>
+        <a class="nav-item" data-page="financeiro" onclick="navigate('financeiro')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Financeiro</span>
+        </a>
+
+        <a class="nav-item" data-page="reembolsos" onclick="navigate('reembolsos')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/><path d="M12 7v5l3 2"/></svg>
+          <span>Reembolsos</span>
+        </a>
+
+        <div class="nav-section-label">Operação</div>
+        <a class="nav-item" data-page="produtos" onclick="navigate('produtos')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Produtos</span>
+        </a>
+        <a class="nav-item" data-page="clientes" onclick="navigate('clientes')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Clientes</span>
+        </a>
+        <a class="nav-item" data-page="trafego" onclick="navigate('trafego')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Tráfego Pago</span>
+        </a>
+        <a class="nav-item" data-page="criativos" onclick="navigate('criativos')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Criativos</span>
+        </a>
+        <a class="nav-item" data-page="sites" onclick="navigate('sites')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Sites e Entregáveis</span>
+        </a>
+
+        <div class="nav-section-label">Gestão</div>
+
+        <a class="nav-item" data-page="ponto" onclick="navigate('ponto')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Ponto</span>
+        </a>
+        <a class="nav-item" data-page="tarefas" onclick="navigate('tarefas')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tarefas</span>
+        </a>
+        <a class="nav-item" data-page="funcionarios" onclick="navigate('funcionarios')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Funcionários</span>
+        </a>
+        <a class="nav-item" data-page="metas" onclick="navigate('metas')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Metas</span>
+        </a>
+        <a class="nav-item" data-page="comentarios" onclick="navigate('comentarios')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Comentários</span>
+        </a>
+
+        <div class="nav-section-label">Sistema</div>
+        <a class="nav-item" data-page="historico" onclick="navigate('historico')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4.5"/><polyline points="3 3 3 9 9 9"/></svg>
+          <span>Histórico</span>
+        </a>
+        <a class="nav-item" data-page="configuracoes" onclick="navigate('configuracoes')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Configurações</span>
+        </a>
+        <a class="nav-item nav-logout" onclick="handleLogout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">LM</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Lucas Modus</div>
+          <div class="sidebar-user-role">Líder Superior</div>
+        </div>
+        <div class="sidebar-user-status"></div>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-wrap" id="main-wrap">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="topbar-menu-btn" onclick="toggleSidebar()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-breadcrumb" id="topbar-breadcrumb">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbar-date"></div>
+          <div class="topbar-notif">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </div>
+          <div class="topbar-profile">
+            <div class="topbar-avatar">LM</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ÁREA DE PÁGINAS -->
+      <main class="page-area" id="page-area">
+
+        <!-- ======= DASHBOARD ======= -->
+        <section class="page" id="page-dashboard">
+          <div class="page-header dashboard-main-header">
+            <div>
+              <h1 class="page-title">Dashboard</h1>
+              <p class="page-subtitle">Visão geral da operação em tempo real</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-secondary" onclick="openEditDashboard()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Personalizar
+              </button>
+            </div>
+          </div>
+
+          <!-- Linha principal fixada no topo: Vendas + Meta Mensal -->
+          <div class="charts-row dashboard-hero-row">
+            <div class="chart-card large sales-chart-card">
+              <div class="sales-chart-header">
+                <div class="sales-chart-title-wrap">
+                  <div class="sales-chart-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+                      <path d="M18 17V9"></path>
+                      <path d="M13 17V5"></path>
+                      <path d="M8 17v-3"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="chart-title">Vendas</div>
+                    <div class="chart-subtitle" id="sales-chart-subtitle">Receita no período selecionado</div>
+                  </div>
+                </div>
+
+                <div class="sales-period-controls" id="sales-period-controls">
+                  <button class="period-btn" data-period="today" onclick="setSalesPeriod('today')">Hoje</button>
+                  <button class="period-btn" data-period="yesterday" onclick="setSalesPeriod('yesterday')">Ontem</button>
+                  <button class="period-btn active" data-period="week" onclick="setSalesPeriod('week')">Semana</button>
+                  <button class="period-btn" data-period="month" onclick="setSalesPeriod('month')">Mês</button>
+                  <button class="period-btn" data-period="year" onclick="setSalesPeriod('year')">Ano</button>
+                  <button class="period-btn" data-period="all" onclick="setSalesPeriod('all')">Tudo</button>
+                  <button class="period-btn" data-period="custom" onclick="toggleSalesCustomRange()">Personalizado</button>
+                </div>
+              </div>
+
+              <div class="sales-custom-range hidden" id="sales-custom-range">
+                <input type="date" id="sales-date-start" onchange="applySalesCustomRange()" />
+                <span>até</span>
+                <input type="date" id="sales-date-end" onchange="applySalesCustomRange()" />
+              </div>
+
+              <div class="sales-chart-value-row">
+                <span class="sales-chart-total" id="sales-chart-total">R$ 0,00</span>
+                <span class="sales-trend-pill" id="sales-chart-trend">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
+                    <polyline points="16 17 22 17 22 11"></polyline>
+                  </svg>
+                  0%
+                </span>
+              </div>
+
+              <div class="sales-chart-canvas-wrap">
+                <canvas id="revenue-chart" height="280"></canvas>
+                <div class="sales-chart-tooltip hidden" id="sales-chart-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="chart-card small dashboard-goal-card">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">Meta Mensal</div>
+                  <div class="chart-subtitle" id="meta-subtitle-dash">Progresso atual</div>
+                </div>
+              </div>
+              <div class="meta-ring-wrap">
+                <canvas id="meta-ring-chart" width="160" height="160"></canvas>
+                <div class="meta-ring-center" id="meta-ring-center">
+                  <div class="meta-ring-pct">0%</div>
+                  <div class="meta-ring-label">atingido</div>
+                </div>
+              </div>
+              <div class="meta-stats">
+                <div class="meta-stat"><span class="meta-stat-label">Atual</span><span class="meta-stat-value" id="meta-atual">R$ 0</span></div>
+                <div class="meta-stat"><span class="meta-stat-label">Meta</span><span class="meta-stat-value" id="meta-total">R$ 0</span></div>
+                <div class="meta-stat"><span class="meta-stat-label">Falta</span><span class="meta-stat-value red" id="meta-falta">R$ 0</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Linha operacional: Atividade Recente + Distribuição de Custos -->
+          <div class="charts-row dashboard-ops-row">
+            <div class="chart-card medium">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">Atividade Recente</div>
+                  <div class="chart-subtitle">Últimas ações no sistema</div>
+                </div>
+              </div>
+              <div class="activity-list" id="activity-list-dash">
+                <!-- Dinâmico -->
+              </div>
+            </div>
+
+            <div class="chart-card medium">
+              <div class="chart-card-header">
+                <div>
+                  <div class="chart-title">Distribuição de Custos</div>
+                  <div class="chart-subtitle">Mês atual</div>
+                </div>
+              </div>
+              <canvas id="cost-chart" height="160"></canvas>
+            </div>
+          </div>
+
+          <!-- Cards KPI de apoio -->
+          <div class="dashboard-kpi-section">
+            <div class="section-inline-head">
+              <div>
+                <span class="section-kicker">Indicadores adicionais</span>
+                <h3>Resumo rápido da operação</h3>
+              </div>
+            </div>
+            <div class="kpi-grid" id="kpi-grid">
+              <!-- Gerados dinamicamente -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ======= FATURAMENTO ======= -->
+        <section class="page hidden" id="page-faturamento">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Faturamento</h1>
+              <p class="page-subtitle">Lançamento e controle de receitas</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-fat')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Lançar faturamento
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview de cálculo -->
+          <div class="fat-preview hidden" id="fat-preview">
+            <div class="fat-preview-item"><span>Faturamento bruto</span><strong id="prev-bruto">R$ 0</strong></div>
+            <div class="fat-preview-item"><span>Imposto (~<span id="prev-tax-pct">3</span>%)</span><strong id="prev-imposto">R$ 0</strong></div>
+            <div class="fat-preview-item"><span>Tráfego</span><strong id="prev-trafego">R$ 0</strong></div>
+            <div class="fat-preview-item"><span>Taxas</span><strong id="prev-taxas">R$ 0</strong></div>
+            <div class="fat-preview-item highlight"><span>Lucro líquido</span><strong id="prev-lucro">R$ 0</strong></div>
+          </div>
+
+          <!-- Filtros -->
+          <div class="filters-bar">
+            <div class="filter-group">
+              <select id="filter-fat-produto" onchange="renderFaturamento()">
+                <option value="">Todos os produtos</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <input type="date" id="filter-fat-data-ini" onchange="renderFaturamento()" />
+              <span>até</span>
+              <input type="date" id="filter-fat-data-fim" onchange="renderFaturamento()" />
+            </div>
+            <button class="btn-ghost" onclick="clearFatFilters()">Limpar filtros</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="fat-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Data</th>
+                  <th>Produto</th>
+                  <th>Faturamento</th>
+                  <th>Unidades</th>
+                  <th>Tráfego</th>
+                  <th>Imposto</th>
+                  <th>Lucro</th>
+                  <th>ROAS</th>
+                  <th>Obs.</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="fat-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======= FINANCEIRO ======= -->
+        <section class="page hidden" id="page-financeiro">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Financeiro</h1>
+              <p class="page-subtitle">Visão consolidada das finanças</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-secondary" onclick="exportCSV()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Exportar CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Resumo financeiro -->
+          <div class="fin-summary" id="fin-summary"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="fin-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Data</th><th>Produto</th><th>Faturamento</th>
+                  <th>Unidades</th><th>Tráfego</th><th>Imposto</th><th>Taxas</th>
+                  <th>Lucro</th><th>Margem</th><th>Obs.</th>
+                </tr>
+              </thead>
+              <tbody id="fin-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======= PRODUTOS ======= -->
+        <section class="page hidden" id="page-produtos">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Produtos</h1>
+              <p class="page-subtitle">Catálogo de produtos digitais</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-produto')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo produto
+              </button>
+            </div>
+          </div>
+          <div class="cards-grid" id="produtos-grid"></div>
+        </section>
+
+        <!-- ======= CLIENTES ======= -->
+        <section class="page hidden" id="page-clientes">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Clientes</h1>
+              <p class="page-subtitle">CRM — gerenciamento de compradores</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-cliente')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo cliente
+              </button>
+            </div>
+          </div>
+          <div class="filters-bar">
+            <input type="text" id="filter-cliente-nome" placeholder="Buscar por nome ou e-mail..." oninput="renderClientes()" />
+            <select id="filter-cliente-status" onchange="renderClientes()">
+              <option value="">Todos os status</option>
+              <option>Ativo</option><option>Novo</option><option>Reembolso solicitado</option>
+              <option>Problema na entrega</option><option>Resolvido</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Nome</th><th>E-mail</th><th>Produto</th><th>Valor</th><th>Data</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="clientes-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======= TRÁFEGO ======= -->
+        <section class="page hidden" id="page-trafego">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Tráfego Pago</h1>
+              <p class="page-subtitle">Campanhas e investimentos em anúncios</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-trafego')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Nova campanha
+              </button>
+            </div>
+          </div>
+          <div class="kpi-grid compact" id="trafego-kpis"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Data</th><th>Produto</th><th>Plataforma</th><th>Campanha</th><th>Investido</th><th>Receita</th><th>ROAS</th><th>ROI</th><th>Resultado</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="trafego-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======= CRIATIVOS ======= -->
+        <section class="page hidden" id="page-criativos">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Criativos</h1>
+              <p class="page-subtitle">Produção e gestão de materiais criativos</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-criativo')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo criativo
+              </button>
+            </div>
+          </div>
+          <div class="kpi-grid compact" id="criativos-kpis"></div>
+          <div class="cards-grid" id="criativos-grid"></div>
+        </section>
+
+        <!-- ======= SITES ======= -->
+        <section class="page hidden" id="page-sites">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Sites e Entregáveis</h1>
+              <p class="page-subtitle">Monitoramento de páginas e entregas</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-site')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo site
+              </button>
+            </div>
+          </div>
+          <div class="alerts-bar" id="sites-alerts"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Produto</th><th>Site</th><th>Checkout</th><th>Entrega</th><th>Status Site</th><th>Status Checkout</th><th>Status Entrega</th><th>Atualização</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="sites-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======= FUNCIONÁRIOS ======= -->
+        <section class="page hidden" id="page-funcionarios">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Funcionários</h1>
+              <p class="page-subtitle">Equipe e permissões do sistema</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-funcionario')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo funcionário
+              </button>
+            </div>
+          </div>
+          <div class="cards-grid" id="funcionarios-grid"></div>
+          <p class="note-text">⚠️ Senhas são simuladas neste MVP. Em produção, utilize hashing no backend (bcrypt/argon2).</p>
+        </section>
+
+        <!-- ======= METAS ======= -->
+        <section class="page hidden" id="page-metas">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Metas</h1>
+              <p class="page-subtitle">Objetivos e acompanhamento de resultados</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-meta')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Nova meta
+              </button>
+            </div>
+          </div>
+          <div class="metas-grid" id="metas-grid"></div>
+        </section>
+
+        <!-- ======= COMENTÁRIOS ======= -->
+        <section class="page hidden" id="page-comentarios">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Comentários</h1>
+              <p class="page-subtitle">Comunicação interna da equipe</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-comentario')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo comentário
+              </button>
+            </div>
+          </div>
+          <div class="comments-grid" id="comments-grid"></div>
+        </section>
+
+
+
+        <!-- ======= REEMBOLSOS ======= -->
+        <section class="page hidden" id="page-reembolsos">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Reembolsos</h1>
+              <p class="page-subtitle">Controle de devoluções e impacto no lucro</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-reembolso')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo reembolso
+              </button>
+            </div>
+          </div>
+
+          <div class="fin-summary" id="refund-summary"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="refunds-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Data</th><th>Cliente</th><th>Produto</th><th>Valor</th>
+                  <th>Motivo</th><th>Status</th><th>Responsável</th><th>Obs.</th><th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="refunds-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======= PONTO ======= -->
+        <section class="page hidden" id="page-ponto">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Controle de Ponto</h1>
+              <p class="page-subtitle">Jornada, pausas e supervisão da equipe</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-secondary" onclick="openModal('modal-ajuste-ponto')">
+                Solicitar ajuste
+              </button>
+            </div>
+          </div>
+
+          <div class="ponto-layout">
+            <div class="ponto-main-card">
+              <div class="ponto-card-head">
+                <div>
+                  <span class="section-kicker">Meu ponto de hoje</span>
+                  <h3 id="clock-today-label">Hoje</h3>
+                </div>
+                <span class="ponto-status" id="clock-status-badge">Fora de expediente</span>
+              </div>
+
+              <div class="clock-circle" id="clock-circle">
+                <div class="clock-circle-inner">
+                  <span id="clock-timer">00:00:00</span>
+                  <small id="clock-subtitle">Horas de hoje</small>
+                </div>
+              </div>
+
+              <div class="clock-actions">
+                <button class="btn-primary" id="btn-clock-start" onclick="askStartClock()">Iniciar ponto</button>
+                <button class="btn-secondary hidden" id="btn-clock-pause" onclick="askPauseClock()">Pausar</button>
+                <button class="btn-secondary hidden" id="btn-clock-resume" onclick="askResumeClock()">Retomar</button>
+                <button class="btn-ghost hidden" id="btn-clock-end" onclick="askEndClock()">Encerrar</button>
+              </div>
+            </div>
+
+            <div class="ponto-side">
+              <div class="ponto-mini-grid" id="clock-today-summary"></div>
+              <div class="operation-panel">
+                <div class="panel-header-clean">
+                  <div>
+                    <span class="section-kicker">Equipe agora</span>
+                    <h3>Supervisão em tempo real</h3>
+                  </div>
+                </div>
+                <div class="team-clock-list" id="team-clock-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-split">
+            <div class="table-wrap">
+              <div class="table-title-row">
+                <div>
+                  <h3>Histórico de ponto</h3>
+                  <p>Registros recentes da equipe</p>
+                </div>
+              </div>
+              <table class="data-table" id="clock-history-table">
+                <thead>
+                  <tr><th>Data</th><th>Funcionário</th><th>Entrada</th><th>Saída</th><th>Pausas</th><th>Total</th><th>Status</th><th>Obs.</th><th>Ações</th></tr>
+                </thead>
+                <tbody id="clock-history-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="operation-panel">
+              <div class="panel-header-clean">
+                <div>
+                  <span class="section-kicker">Ajustes</span>
+                  <h3>Solicitações pendentes</h3>
+                </div>
+              </div>
+              <div class="adjust-list" id="clock-adjustments-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======= TAREFAS ======= -->
+        <section class="page hidden" id="page-tarefas">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Tarefas</h1>
+              <p class="page-subtitle">Rotina operacional dos sócios e funcionários</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary" onclick="openModal('modal-tarefa')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Nova tarefa
+              </button>
+            </div>
+          </div>
+
+          <div class="fin-summary" id="tasks-summary"></div>
+          <div class="task-board" id="tasks-board"></div>
+        </section>
+
+        <!-- ======= CONFIGURAÇÕES ======= -->
+        <section class="page hidden" id="page-configuracoes">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Configurações</h1>
+              <p class="page-subtitle">Parâmetros e preferências do sistema</p>
+            </div>
+          </div>
+          <div class="config-grid">
+            <div class="config-card">
+              <h3>Empresa</h3>
+              <div class="field-group"><label>Nome da empresa</label><input type="text" id="cfg-nome" /></div>
+              <div class="field-group"><label>Meta mensal (R$)</label><input type="number" id="cfg-meta" /></div>
+            </div>
+            <div class="config-card">
+              <h3>Impostos e Taxas</h3>
+              <div class="field-group"><label>Imposto (%)</label><input type="number" id="cfg-imposto" step="0.1" /></div>
+              <div class="field-group"><label>Contabilidade mensal (R$)</label><input type="number" id="cfg-contabilidade" /></div>
+              <div class="field-group"><label>Taxa de checkout (%)</label><input type="number" id="cfg-checkout" step="0.1" /></div>
+              <div class="field-group"><label>Taxa de gateway (%)</label><input type="number" id="cfg-gateway" step="0.1" /></div>
+            </div>
+            <div class="config-card">
+              <h3>Financeiro</h3>
+              <div class="field-group"><label>Reserva (%)</label><input type="number" id="cfg-reserva" step="0.1" /></div>
+              <div class="field-group"><label>Reinvestimento (%)</label><input type="number" id="cfg-reinvest" step="0.1" /></div>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="saveConfig()">Salvar configurações</button>
+        </section>
+
+        <!-- ======= HISTÓRICO ======= -->
+        <section class="page hidden" id="page-historico">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Histórico</h1>
+              <p class="page-subtitle">Timeline de ações no sistema</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-ghost btn-sm" onclick="clearHistory()">Limpar histórico</button>
+            </div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== MODAIS ===================== -->
+
+  <!-- Modal Faturamento -->
+  <div class="modal-overlay hidden" id="modal-fat" onclick="closeModalOutside(event,'modal-fat')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-fat-title">Lançar Faturamento</h3>
+        <button class="modal-close" onclick="closeModal('modal-fat')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="fat-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Data *</label><input type="date" id="fat-data" oninput="calcPreview()" /></div>
+          <div class="field-group"><label>Produto *</label><input type="text" id="fat-produto" list="produtos-list" oninput="calcPreview()" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Faturamento bruto (R$) *</label><input type="number" id="fat-bruto" placeholder="0" step="0.01" oninput="calcPreview()" /></div>
+          <div class="field-group"><label>Unidades vendidas</label><input type="number" id="fat-unidades" placeholder="0" oninput="calcPreview()" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Gasto com tráfego (R$)</label><input type="number" id="fat-trafego" placeholder="0" step="0.01" oninput="calcPreview()" /></div>
+          <div class="field-group"><label>Taxas extras (R$)</label><input type="number" id="fat-taxas" placeholder="0" step="0.01" oninput="calcPreview()" /></div>
+        </div>
+        <div class="field-group"><label>Observação</label><textarea id="fat-obs" rows="2" placeholder="Comentário sobre o lançamento..."></textarea></div>
+        <!-- Preview inline -->
+        <div class="modal-preview" id="modal-preview">
+          <div class="mp-item"><span>Imposto</span><strong id="mp-imposto">R$ 0,00</strong></div>
+          <div class="mp-item"><span>Lucro líquido</span><strong class="green" id="mp-lucro">R$ 0,00</strong></div>
+          <div class="mp-item"><span>ROAS</span><strong id="mp-roas">0,00x</strong></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-fat')">Cancelar</button>
+        <button class="btn-primary" onclick="saveFaturamento()">Salvar lançamento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Produto -->
+  <div class="modal-overlay hidden" id="modal-produto" onclick="closeModalOutside(event,'modal-produto')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cadastrar Produto</h3>
+        <button class="modal-close" onclick="closeModal('modal-produto')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="prod-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Nome *</label><input type="text" id="prod-nome" /></div>
+          <div class="field-group"><label>Nicho</label><input type="text" id="prod-nicho" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Preço (R$)</label><input type="number" id="prod-preco" step="0.01" /></div>
+          <div class="field-group"><label>Status</label>
+            <select id="prod-status">
+              <option>Em criação</option><option>Ativo</option><option>Pausado</option><option>Escalando</option><option>Desativado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Página de vendas</label><input type="url" id="prod-pagina" placeholder="https://" /></div>
+          <div class="field-group"><label>Checkout</label><input type="url" id="prod-checkout" placeholder="https://" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Link de entrega</label><input type="url" id="prod-entrega" placeholder="https://" /></div>
+          <div class="field-group"><label>Responsável</label><input type="text" id="prod-responsavel" /></div>
+        </div>
+        <div class="field-group"><label>Observação</label><textarea id="prod-obs" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-produto')">Cancelar</button>
+        <button class="btn-primary" onclick="saveProduto()">Salvar produto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cliente -->
+  <div class="modal-overlay hidden" id="modal-cliente" onclick="closeModalOutside(event,'modal-cliente')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cadastrar Cliente</h3>
+        <button class="modal-close" onclick="closeModal('modal-cliente')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="cli-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Nome *</label><input type="text" id="cli-nome" /></div>
+          <div class="field-group"><label>E-mail</label><input type="email" id="cli-email" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Telefone</label><input type="text" id="cli-telefone" /></div>
+          <div class="field-group"><label>Produto comprado</label><input type="text" id="cli-produto" list="produtos-list" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Valor pago (R$)</label><input type="number" id="cli-valor" step="0.01" /></div>
+          <div class="field-group"><label>Data da compra</label><input type="date" id="cli-data" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Status</label>
+            <select id="cli-status">
+              <option>Novo</option><option>Ativo</option><option>Reembolso solicitado</option><option>Problema na entrega</option><option>Resolvido</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group"><label>Observação</label><textarea id="cli-obs" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-cliente')">Cancelar</button>
+        <button class="btn-primary" onclick="saveCliente()">Salvar cliente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tráfego -->
+  <div class="modal-overlay hidden" id="modal-trafego" onclick="closeModalOutside(event,'modal-trafego')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Registrar Campanha</h3>
+        <button class="modal-close" onclick="closeModal('modal-trafego')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="traf-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Data</label><input type="date" id="traf-data" /></div>
+          <div class="field-group"><label>Produto</label><input type="text" id="traf-produto" list="produtos-list" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Plataforma</label>
+            <select id="traf-plataforma">
+              <option>Facebook Ads</option><option>Google Ads</option><option>TikTok Ads</option><option>Taboola</option><option>Outbrain</option><option>Outro</option>
+            </select>
+          </div>
+          <div class="field-group"><label>Campanha</label><input type="text" id="traf-campanha" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Investido (R$)</label><input type="number" id="traf-investido" step="0.01" /></div>
+          <div class="field-group"><label>Receita atribuída (R$)</label><input type="number" id="traf-receita" step="0.01" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Resultado</label>
+            <select id="traf-resultado">
+              <option>Positivo</option><option>Neutro</option><option>Negativo</option><option>Escalando</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group"><label>Observação</label><textarea id="traf-obs" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-trafego')">Cancelar</button>
+        <button class="btn-primary" onclick="saveTrafego()">Salvar campanha</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Criativo -->
+  <div class="modal-overlay hidden" id="modal-criativo" onclick="closeModalOutside(event,'modal-criativo')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cadastrar Criativo</h3>
+        <button class="modal-close" onclick="closeModal('modal-criativo')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="cri-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Produto</label><input type="text" id="cri-produto" list="produtos-list" /></div>
+          <div class="field-group"><label>Tipo</label>
+            <select id="cri-tipo"><option>Imagem</option><option>Vídeo</option><option>Banner</option><option>Mockup</option><option>Carrossel</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Formato</label><input type="text" id="cri-formato" placeholder="Ex: 1080x1080, 9:16..." /></div>
+          <div class="field-group"><label>Quantidade</label><input type="number" id="cri-quantidade" min="1" value="1" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Link do arquivo</label><input type="url" id="cri-link" placeholder="https://..." /></div>
+          <div class="field-group"><label>Responsável</label><input type="text" id="cri-responsavel" /></div>
+        </div>
+        <div class="field-group"><label>Status</label>
+          <select id="cri-status"><option>Pendente</option><option>Produzido</option><option>Aprovado</option><option>Em teste</option><option>Vencedor</option><option>Descartado</option></select>
+        </div>
+        <div class="field-group"><label>Observação</label><textarea id="cri-obs" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-criativo')">Cancelar</button>
+        <button class="btn-primary" onclick="saveCriativo()">Salvar criativo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Site -->
+  <div class="modal-overlay hidden" id="modal-site" onclick="closeModalOutside(event,'modal-site')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cadastrar Site/Entregável</h3>
+        <button class="modal-close" onclick="closeModal('modal-site')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="site-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Produto</label><input type="text" id="site-produto" list="produtos-list" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Link da página</label><input type="url" id="site-pagina" placeholder="https://" /></div>
+          <div class="field-group"><label>Link do checkout</label><input type="url" id="site-checkout" placeholder="https://" /></div>
+        </div>
+        <div class="field-group"><label>Link de entrega</label><input type="url" id="site-entrega" placeholder="https://" /></div>
+        <div class="form-row">
+          <div class="field-group"><label>Status do site</label>
+            <select id="site-status-site"><option>Funcionando</option><option>Precisa ajustar</option><option>Em manutenção</option><option>Fora do ar</option><option>Revisado</option></select>
+          </div>
+          <div class="field-group"><label>Status do checkout</label>
+            <select id="site-status-checkout"><option>Funcionando</option><option>Precisa ajustar</option><option>Em manutenção</option><option>Fora do ar</option><option>Revisado</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Status da entrega</label>
+            <select id="site-status-entrega"><option>Funcionando</option><option>Precisa ajustar</option><option>Em manutenção</option><option>Fora do ar</option><option>Revisado</option></select>
+          </div>
+        </div>
+        <div class="field-group"><label>Problema encontrado</label><textarea id="site-problema" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-site')">Cancelar</button>
+        <button class="btn-primary" onclick="saveSite()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Funcionário -->
+  <div class="modal-overlay hidden" id="modal-funcionario" onclick="closeModalOutside(event,'modal-funcionario')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cadastrar Funcionário</h3>
+        <button class="modal-close" onclick="closeModal('modal-funcionario')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="func-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Nome *</label><input type="text" id="func-nome" /></div>
+          <div class="field-group"><label>Função</label><input type="text" id="func-funcao" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>E-mail</label><input type="email" id="func-email" /></div>
+          <div class="field-group"><label>Senha (simulada)</label><input type="password" id="func-senha" placeholder="••••••••" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Permissão</label>
+            <select id="func-permissao"><option>Líder Superior</option><option>Sites e Entregáveis</option><option>Criativos</option><option>Visualizador</option></select>
+          </div>
+          <div class="field-group"><label>Status</label>
+            <select id="func-status"><option>Ativo</option><option>Inativo</option><option>Bloqueado</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-funcionario')">Cancelar</button>
+        <button class="btn-primary" onclick="saveFuncionario()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Meta -->
+  <div class="modal-overlay hidden" id="modal-meta" onclick="closeModalOutside(event,'modal-meta')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cadastrar Meta</h3>
+        <button class="modal-close" onclick="closeModal('modal-meta')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="meta-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Tipo de meta</label>
+            <select id="meta-tipo"><option>Faturamento mensal</option><option>Lucro mensal</option><option>Vendas diárias</option><option>Meta por produto</option><option>Criativos</option><option>Tráfego</option><option>ROAS</option></select>
+          </div>
+          <div class="field-group"><label>Valor da meta</label><input type="number" id="meta-valor" step="0.01" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Período</label><input type="text" id="meta-periodo" placeholder="Ex: Junho 2026" /></div>
+          <div class="field-group"><label>Produto (opcional)</label><input type="text" id="meta-produto" list="produtos-list" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Data inicial</label><input type="date" id="meta-ini" /></div>
+          <div class="field-group"><label>Data final</label><input type="date" id="meta-fim" /></div>
+        </div>
+        <div class="field-group"><label>Status</label>
+          <select id="meta-status"><option>Ativa</option><option>Atingida</option><option>Não atingida</option><option>Em andamento</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-meta')">Cancelar</button>
+        <button class="btn-primary" onclick="saveMeta()">Salvar meta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Comentário -->
+  <div class="modal-overlay hidden" id="modal-comentario" onclick="closeModalOutside(event,'modal-comentario')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Novo Comentário</h3>
+        <button class="modal-close" onclick="closeModal('modal-comentario')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="field-group"><label>Área</label>
+            <select id="com-area"><option>Geral</option><option>Financeiro</option><option>Tráfego</option><option>Criativos</option><option>Sites</option><option>Produto</option></select>
+          </div>
+          <div class="field-group"><label>Prioridade</label>
+            <select id="com-prioridade"><option>Baixa</option><option>Média</option><option>Alta</option><option>Urgente</option></select>
+          </div>
+        </div>
+        <div class="field-group"><label>Comentário *</label><textarea id="com-texto" rows="4" placeholder="Escreva sua mensagem..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-comentario')">Cancelar</button>
+        <button class="btn-primary" onclick="saveComentario()">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Modal Reembolso -->
+  <div class="modal-overlay hidden" id="modal-reembolso" onclick="closeModalOutside(event,'modal-reembolso')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-reembolso-title">Registrar Reembolso</h3>
+        <button class="modal-close" onclick="closeModal('modal-reembolso')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="refund-edit-id" />
+        <div class="form-row">
+          <div class="field-group"><label>Data *</label><input type="date" id="refund-data" /></div>
+          <div class="field-group"><label>Valor *</label><input type="number" id="refund-valor" step="0.01" placeholder="0,00" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Cliente</label><input type="text" id="refund-cliente" placeholder="Nome do cliente" /></div>
+          <div class="field-group"><label>Produto</label><input type="text" id="refund-produto" list="produtos-list" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Motivo</label>
+            <select id="refund-motivo"><option>Não recebeu o produto</option><option>Comprou errado</option><option>Produto não era o que esperava</option><option>Problema no pagamento</option><option>Duplicidade de compra</option><option>Arrependimento</option><option>Outro</option></select>
+          </div>
+          <div class="field-group"><label>Status</label>
+            <select id="refund-status"><option>Solicitado</option><option>Em análise</option><option>Aprovado</option><option>Reembolsado</option><option>Recusado</option></select>
+          </div>
+        </div>
+        <div class="field-group"><label>Responsável</label><input type="text" id="refund-responsavel" placeholder="Quem tratou esse reembolso" /></div>
+        <div class="field-group"><label>Observação</label><textarea id="refund-obs" rows="3" placeholder="Ex: cliente relatou problema na entrega automática..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-reembolso')">Cancelar</button>
+        <button class="btn-primary" onclick="saveRefund()">Salvar reembolso</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tarefa -->
+  <div class="modal-overlay hidden" id="modal-tarefa" onclick="closeModalOutside(event,'modal-tarefa')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-tarefa-title">Nova Tarefa</h3>
+        <button class="modal-close" onclick="closeModal('modal-tarefa')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="task-edit-id" />
+        <div class="field-group"><label>Tarefa *</label><input type="text" id="task-title" placeholder="Ex: Criar 5 criativos para Tapioca" /></div>
+        <div class="form-row">
+          <div class="field-group"><label>Responsável</label><input type="text" id="task-responsavel" placeholder="Nome do responsável" /></div>
+          <div class="field-group"><label>Área</label>
+            <select id="task-area"><option>Geral</option><option>Financeiro</option><option>Tráfego</option><option>Criativos</option><option>Sites</option><option>Produto</option><option>Entregáveis</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Prazo</label><input type="date" id="task-prazo" /></div>
+          <div class="field-group"><label>Prioridade</label>
+            <select id="task-prioridade"><option>Baixa</option><option>Média</option><option>Alta</option><option>Urgente</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Status</label>
+            <select id="task-status"><option>Pendente</option><option>Em andamento</option><option>Em revisão</option><option>Concluído</option><option>Atrasado</option><option>Cancelado</option></select>
+          </div>
+          <div class="field-group"><label>Produto relacionado</label><input type="text" id="task-produto" list="produtos-list" /></div>
+        </div>
+        <div class="field-group"><label>Descrição</label><textarea id="task-desc" rows="3" placeholder="Detalhe o que precisa ser feito..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-tarefa')">Cancelar</button>
+        <button class="btn-primary" onclick="saveTask()">Salvar tarefa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajuste de Ponto -->
+  <div class="modal-overlay hidden" id="modal-ajuste-ponto" onclick="closeModalOutside(event,'modal-ajuste-ponto')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Solicitar Ajuste de Ponto</h3>
+        <button class="modal-close" onclick="closeModal('modal-ajuste-ponto')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="field-group"><label>Funcionário</label><input type="text" id="adjust-employee" placeholder="Nome do funcionário" /></div>
+          <div class="field-group"><label>Data</label><input type="date" id="adjust-date" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field-group"><label>Entrada correta</label><input type="time" id="adjust-start" /></div>
+          <div class="field-group"><label>Saída correta</label><input type="time" id="adjust-end" /></div>
+        </div>
+        <div class="field-group"><label>Motivo *</label><textarea id="adjust-reason" rows="3" placeholder="Ex: esqueci de iniciar o ponto no horário correto..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-ajuste-ponto')">Cancelar</button>
+        <button class="btn-primary" onclick="saveClockAdjustment()">Enviar ajuste</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmação do Ponto -->
+  <div class="modal-overlay hidden" id="modal-clock-confirm" onclick="closeModalOutside(event,'modal-clock-confirm')">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="clock-confirm-title">Confirmar ação</h3>
+        <button class="modal-close" onclick="closeModal('modal-clock-confirm')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="clock-confirm-text">Tem certeza?</p>
+        <div class="field-group" id="clock-note-wrap">
+          <label>Observação opcional</label>
+          <textarea id="clock-confirm-note" rows="3" placeholder="Ex: finalizei os criativos do produto X..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-clock-confirm')">Cancelar</button>
+        <button class="btn-primary" id="clock-confirm-action">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal editar dashboard -->
+  <div class="modal-overlay hidden" id="modal-dash-edit" onclick="closeModalOutside(event,'modal-dash-edit')">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Personalizar Dashboard</h3>
+        <button class="modal-close" onclick="closeModal('modal-dash-edit')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="dash-edit-list"></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-dash-edit')">Fechar</button>
+        <button class="btn-primary" onclick="saveDashLayout()">Salvar layout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-msg">Salvo com sucesso!</span>
+  </div>
+
+  <!-- Datalist para produtos -->
+  <datalist id="produtos-list"></datalist>
+
+  <script src="script.js"></script>
+</body>
+</html>

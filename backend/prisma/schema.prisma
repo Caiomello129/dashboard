@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum CreativeType {
+  IMAGE
+  VIDEO
+  MOCKUP
+  BANNER
+  VSL
+}
+
+enum WorkStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  DONE
+}
+
+model User {
+  id           String      @id @default(cuid())
+  fullName     String
+  email        String      @unique
+  passwordHash String
+  phone        String?
+  age          Int?
+  avatarUrl    String?
+  status       UserStatus  @default(ACTIVE)
+  roleId       String
+  role         Role        @relation(fields: [roleId], references: [id])
+  creatives    Creative[]  @relation("CreativeResponsible")
+  websites     Website[]   @relation("WebsiteResponsible")
+  tasks        Task[]      @relation("TaskResponsible")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  users       User[]
+  permissions Permission[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Permission {
+  id        String   @id @default(cuid())
+  module    String
+  canView   Boolean  @default(false)
+  canCreate Boolean  @default(false)
+  canEdit   Boolean  @default(false)
+  canDelete Boolean  @default(false)
+  roleId    String
+  role      Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([roleId, module])
+}
+
+model Product {
+  id        String     @id @default(cuid())
+  name      String
+  niche     String?
+  status    WorkStatus @default(TODO)
+  driveUrl  String?
+  notionUrl String?
+  creatives Creative[]
+  websites  Website[]
+  tasks     Task[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Creative {
+  id            String       @id @default(cuid())
+  title         String
+  type          CreativeType
+  status        WorkStatus   @default(TODO)
+  driveUrl      String?
+  productId     String
+  product       Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  responsibleId String?
+  responsible   User?        @relation("CreativeResponsible", fields: [responsibleId], references: [id])
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Website {
+  id            String     @id @default(cuid())
+  title         String
+  url           String?
+  checkoutUrl   String?
+  status        WorkStatus @default(TODO)
+  productId     String
+  product       Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  responsibleId String?
+  responsible   User?      @relation("WebsiteResponsible", fields: [responsibleId], references: [id])
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Task {
+  id            String     @id @default(cuid())
+  title         String
+  description   String?
+  status        WorkStatus @default(TODO)
+  productId     String?
+  product       Product?   @relation(fields: [productId], references: [id])
+  responsibleId String?
+  responsible   User?      @relation("TaskResponsible", fields: [responsibleId], references: [id])
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}

@@ -1,0 +1,14 @@
+{
+  "name": "modus-creative",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run railway:build",
+    "start": "cd backend && npm run start:prod",
+    "railway:build": "cd backend && npm install && npx prisma generate && npm run build",
+    "railway:predeploy": "cd backend && npx prisma migrate deploy && npm run prisma:seed"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
