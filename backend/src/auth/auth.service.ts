@@ -5,6 +5,14 @@ import * as bcrypt from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
 import { LoginDto } from './dto/login.dto';
 
+type SerializedPermission = {
+  module: string;
+  canView: boolean;
+  canCreate: boolean;
+  canEdit: boolean;
+  canDelete: boolean;
+};
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -70,7 +78,7 @@ export class AuthService {
         name: user.role.name,
         slug: user.role.slug,
       },
-      permissions: user.role.permissions.map((permission) => ({
+      permissions: user.role.permissions.map((permission: SerializedPermission) => ({
         module: permission.module,
         canView: permission.canView,
         canCreate: permission.canCreate,
